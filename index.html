@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C, C++ e C#: Guia Completo das Linguagens</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --c-blue: #00599C;
+            --c-dark: #004A7C;
+            --c-light: #E6F0F7;
+            --cpp-blue: #659AD2;
+            --cpp-dark: #4A7BB6;
+            --cpp-light: #EBF2FA;
+            --csharp-green: #239B56;
+            --csharp-dark: #1D8046;
+            --csharp-light: #E8F5EE;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #666;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+            --linkedin-blue: #0077b5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--c-dark), var(--cpp-dark), var(--csharp-dark));
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .signature {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-align: right;
+        }
+        
+        .signature p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--linkedin-blue);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .linkedin-btn:hover {
+            background-color: #006097;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--c-dark);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--c-blue), var(--cpp-blue), var(--csharp-green));
+            margin: 10px auto;
+        }
+        
+        .cpp-section .section-title {
+            color: var(--cpp-dark);
+        }
+        
+        .csharp-section .section-title {
+            color: var(--csharp-dark);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .c-card h3 {
+            color: var(--c-dark);
+        }
+        
+        .cpp-card h3 {
+            color: var(--cpp-dark);
+        }
+        
+        .csharp-card h3 {
+            color: var(--csharp-dark);
+        }
+        
+        .three-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .c-pros {
+            background-color: rgba(0, 89, 156, 0.1);
+            border-left: 4px solid var(--c-blue);
+        }
+        
+        .c-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .cpp-pros {
+            background-color: rgba(101, 154, 210, 0.1);
+            border-left: 4px solid var(--cpp-blue);
+        }
+        
+        .cpp-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .csharp-pros {
+            background-color: rgba(35, 155, 86, 0.1);
+            border-left: 4px solid var(--csharp-green);
+        }
+        
+        .csharp-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .pros h4, .cons h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .pros ul, .cons ul {
+            padding-left: 20px;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 8px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--c-blue), var(--cpp-blue), var(--csharp-green));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .c-item::after {
+            border: 4px solid var(--c-blue);
+        }
+        
+        .cpp-item::after {
+            border: 4px solid var(--cpp-blue);
+        }
+        
+        .csharp-item::after {
+            border: 4px solid var(--csharp-green);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .command-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .c-command-card {
+            border-left: 4px solid var(--c-blue);
+        }
+        
+        .cpp-command-card {
+            border-left: 4px solid var(--cpp-blue);
+        }
+        
+        .csharp-command-card {
+            border-left: 4px solid var(--csharp-green);
+        }
+        
+        .command-card h4 {
+            margin-bottom: 10px;
+        }
+        
+        .c-command-card h4 {
+            color: var(--c-dark);
+        }
+        
+        .cpp-command-card h4 {
+            color: var(--cpp-dark);
+        }
+        
+        .csharp-command-card h4 {
+            color: var(--csharp-dark);
+        }
+        
+        .command-card code {
+            background-color: var(--light-gray);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            display: block;
+            margin: 5px 0;
+        }
+        
+        .error-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .error-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .error-item h4 {
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .c-faq-item {
+            border-left: 4px solid var(--c-blue);
+        }
+        
+        .cpp-faq-item {
+            border-left: 4px solid var(--cpp-blue);
+        }
+        
+        .csharp-faq-item {
+            border-left: 4px solid var(--csharp-green);
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .c-faq-question {
+            color: var(--c-dark);
+        }
+        
+        .cpp-faq-question {
+            color: var(--cpp-dark);
+        }
+        
+        .csharp-faq-question {
+            color: var(--csharp-dark);
+        }
+        
+        .faq-answer {
+            display: none;
+            padding-top: 15px;
+            border-top: 1px solid var(--medium-gray);
+            margin-top: 10px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .c-faq-toggle {
+            color: var(--c-dark);
+        }
+        
+        .cpp-faq-toggle {
+            color: var(--cpp-dark);
+        }
+        
+        .csharp-faq-toggle {
+            color: var(--csharp-dark);
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .command-category {
+            margin-bottom: 30px;
+        }
+        
+        .command-category h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .c-command-category h3 {
+            color: var(--c-dark);
+            border-bottom: 2px solid var(--c-light);
+        }
+        
+        .cpp-command-category h3 {
+            color: var(--cpp-dark);
+            border-bottom: 2px solid var(--cpp-light);
+        }
+        
+        .csharp-command-category h3 {
+            color: var(--csharp-dark);
+            border-bottom: 2px solid var(--csharp-light);
+        }
+        
+        .command-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .command-example {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .c-command-example {
+            border-left: 3px solid var(--c-blue);
+        }
+        
+        .cpp-command-example {
+            border-left: 3px solid var(--cpp-blue);
+        }
+        
+        .csharp-command-example {
+            border-left: 3px solid var(--csharp-green);
+        }
+        
+        .command-example code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .language-comparison {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .comparison-item {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .c-comparison {
+            background-color: rgba(0, 89, 156, 0.05);
+            border: 2px solid var(--c-light);
+        }
+        
+        .cpp-comparison {
+            background-color: rgba(101, 154, 210, 0.05);
+            border: 2px solid var(--cpp-light);
+        }
+        
+        .csharp-comparison {
+            background-color: rgba(35, 155, 86, 0.05);
+            border: 2px solid var(--csharp-light);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--c-dark), var(--cpp-dark), var(--csharp-dark));
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-signature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-signature p {
+            margin: 0;
+        }
+        
+        .hashtags {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .hashtags span {
+            margin: 0 5px;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            line-height: 1.4;
+        }
+        
+        .code-comment { color: #6A9955; }
+        .code-keyword { color: #569CD6; }
+        .code-type { color: #4EC9B0; }
+        .code-string { color: #CE9178; }
+        .code-function { color: #DCDCAA; }
+        .code-number { color: #B5CEA8; }
+        
+        @media (max-width: 1024px) {
+            .three-columns, .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns, .pros-cons, .three-columns, .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd)::after, 
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            .signature {
+                position: static;
+                text-align: center;
+                margin-top: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="signature">
+                <p>Desenvolvido por:</p>
+                <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                    Rafael Ferreira da Silva
+                </a>
+            </div>
+            <div class="logo">⚙️</div>
+            <h1>C, C++ e C#: As Linguagens de Programação</h1>
+            <p class="subtitle">Guia completo sobre as linguagens que moldaram a computação moderna. Do kernel do Linux ao .NET enterprise.</p>
+        </div>
+    </header>
+    
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre as Linguagens</h2>
+            <div class="card">
+                <div class="three-columns">
+                    <div class="comparison-item c-comparison">
+                        <div class="platform-icon">🔧</div>
+                        <h3>C Language</h3>
+                        <p><strong>Linguagem de sistema</strong> criada por Dennis Ritchie em 1972</p>
+                        <p><strong>Foco:</strong> Performance e baixo nível</p>
+                        <p><strong>Compilada</strong> e estruturada</p>
+                    </div>
+                    <div class="comparison-item cpp-comparison">
+                        <div class="platform-icon">🚀</div>
+                        <h3>C++</h3>
+                        <p><strong>C com classes</strong> criada por Bjarne Stroustrup em 1985</p>
+                        <p><strong>Foco:</strong> Performance + OOP</p>
+                        <p><strong>Multi-paradigma</strong> e compilada</p>
+                    </div>
+                    <div class="comparison-item csharp-comparison">
+                        <div class="platform-icon">💼</div>
+                        <h3>C#</h3>
+                        <p><strong>Linguagem moderna</strong> criada pela Microsoft em 2000</p>
+                        <p><strong>Foco:</strong> Produtividade e enterprise</p>
+                        <p><strong>Gerenciada</strong> e orientada a objetos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="pros-cons">
+        <div class="container">
+            <h2 class="section-title">Vantagens e Desvantagens</h2>
+            
+            <div class="language-comparison">
+                <h3 style="text-align: center; margin-bottom: 30px;">📊 Comparação Entre Linguagens</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item c-comparison">
+                        <h4>🔧 C Language</h4>
+                        <p><strong>+</strong> Performance máxima</p>
+                        <p><strong>+</strong> Controle total</p>
+                        <p><strong>+</strong> Portabilidade</p>
+                        <p><strong>-</strong> Gerenciamento manual</p>
+                        <p><strong>-</strong> Sem OOP nativo</p>
+                    </div>
+                    <div class="comparison-item cpp-comparison">
+                        <h4>🚀 C++</h4>
+                        <p><strong>+</strong> Performance + recursos</p>
+                        <p><strong>+</strong> Multi-paradigma</p>
+                        <p><strong>+</strong> STL poderosa</p>
+                        <p><strong>-</strong> Complexidade</p>
+                        <p><strong>-</strong> Curva de aprendizado</p>
+                    </div>
+                    <div class="comparison-item csharp-comparison">
+                        <h4>💼 C#</h4>
+                        <p><strong>+</strong> Alta produtividade</p>
+                        <p><strong>+</strong> Garbage Collector</p>
+                        <p><strong>+</strong> Ecossistema .NET</p>
+                        <p><strong>-</strong> Performance menor</p>
+                        <p><strong>-</strong> Dependente do runtime</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="usage">
+        <div class="container">
+            <h2 class="section-title">Quando Usar Cada Linguagem</h2>
+            <div class="two-columns">
+                <div class="card c-card">
+                    <h3>✅ C - Use para:</h3>
+                    <ul>
+                        <li>Sistemas operacionais e kernels</li>
+                        <li>Drivers de dispositivo</li>
+                        <li>Embedded systems e IoT</li>
+                        <li>Compiladores e interpretadores</li>
+                        <li>Alta performance crítica</li>
+                    </ul>
+                </div>
+                <div class="card cpp-card">
+                    <h3>🚀 C++ - Ideal para:</h3>
+                    <ul>
+                        <li>Jogos AAA e game engines</li>
+                        <li>Aplicações de alta performance</li>
+                        <li>Sistemas financeiros</li>
+                        <li>Simulações científicas</li>
+                        <li>Software que precisa de OOP + performance</li>
+                    </ul>
+                </div>
+                <div class="card csharp-card">
+                    <h3>💼 C# - Recomendado para:</h3>
+                    <ul>
+                        <li>Aplicações enterprise Windows</li>
+                        <li>Desenvolvimento web com ASP.NET</li>
+                        <li>Jogos com Unity Engine</li>
+                        <li>Aplicações mobile Xamarin</li>
+                        <li>Prototipação rápida</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Linha do Tempo</h2>
+            <div class="timeline">
+                <div class="timeline-item c-item">
+                    <div class="timeline-content">
+                        <h3>1972 - C Language</h3>
+                        <p>Dennis Ritchie cria C nos Bell Labs para desenvolver o UNIX</p>
+                    </div>
+                </div>
+                <div class="timeline-item cpp-item">
+                    <div class="timeline-content">
+                        <h3>1985 - C++</h3>
+                        <p>Bjarne Stroustrup lança C++ como "C with Classes"</p>
+                    </div>
+                </div>
+                <div class="timeline-item c-item">
+                    <div class="timeline-content">
+                        <h3>1989 - ANSI C</h3>
+                        <p>Padrão ANSI C é estabelecido, conhecido como C89</p>
+                    </div>
+                </div>
+                <div class="timeline-item csharp-item">
+                    <div class="timeline-content">
+                        <h3>2000 - C#</h3>
+                        <p>Microsoft anuncia C# como parte da iniciativa .NET</p>
+                    </div>
+                </div>
+                <div class="timeline-item cpp-item">
+                    <div class="timeline-content">
+                        <h3>2011 - C++11</h3>
+                        <p>Grande atualização com features modernas como auto e lambdas</p>
+                    </div>
+                </div>
+                <div class="timeline-item csharp-item">
+                    <div class="timeline-content">
+                        <h3>2014 - .NET Core</h3>
+                        <p>Microsoft lança .NET Core, tornando C# cross-platform</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="commands">
+        <div class="container">
+            <h2 class="section-title">Sintaxe e Comandos</h2>
+            
+            <div class="command-category c-command-category">
+                <h3>🔧 C - Fundamentos</h3>
+                <div class="command-list">
+                    <div class="command-card c-command-card">
+                        <h4>Estrutura Básica</h4>
+                        <code>#include &lt;stdio.h&gt;</code>
+                        <code>int main() { ... }</code>
+                        <code>return 0;</code>
+                    </div>
+                    <div class="command-card c-command-card">
+                        <h4>Tipos e Variáveis</h4>
+                        <code>int, float, double, char</code>
+                        <code>int x = 10;</code>
+                        <code>const int MAX = 100;</code>
+                    </div>
+                    <div class="command-card c-command-card">
+                        <h4>Controle de Fluxo</h4>
+                        <code>if (condition) { ... }</code>
+                        <code>for (int i=0; i&lt;10; i++)</code>
+                        <code>while (condition) { ... }</code>
+                    </div>
+                </div>
+                
+                <div class="command-example c-command-example">
+                    <h4>Exemplo: Hello World em C</h4>
+                    <div class="code-block">
+                        <span class="code-keyword">#include</span> <span class="code-string">&lt;stdio.h&gt;</span><br>
+                        <br>
+                        <span class="code-keyword">int</span> <span class="code-function">main</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">printf</span>(<span class="code-string">"Hello, World!\n"</span>);<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-number">0</span>;<br>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category cpp-command-category">
+                <h3>🚀 C++ - OOP e Recursos</h3>
+                <div class="command-list">
+                    <div class="command-card cpp-command-card">
+                        <h4>Classes e Objetos</h4>
+                        <code>class MyClass { ... };</code>
+                        <code>MyClass obj;</code>
+                        <code>obj.method();</code>
+                    </div>
+                    <div class="command-card cpp-command-card">
+                        <h4>STL e Templates</h4>
+                        <code>std::vector&lt;int&gt;</code>
+                        <code>std::string</code>
+                        <code>auto x = 10;</code>
+                    </div>
+                    <div class="command-card cpp-command-card">
+                        <h4>Memory Management</h4>
+                        <code>new MyClass()</code>
+                        <code>delete ptr;</code>
+                        <code>std::unique_ptr</code>
+                    </div>
+                </div>
+                
+                <div class="command-example cpp-command-example">
+                    <h4>Exemplo: Classe em C++</h4>
+                    <div class="code-block">
+                        <span class="code-keyword">#include</span> <span class="code-string">&lt;iostream&gt;</span><br>
+                        <span class="code-keyword">#include</span> <span class="code-string">&lt;string&gt;</span><br>
+                        <br>
+                        <span class="code-keyword">class</span> <span class="code-type">Person</span> {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::string name;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">public</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Person</span>(std::string n) : name(n) {}<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">void</span> <span class="code-function">greet</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; <span class="code-string">"Hello, "</span> &lt;&lt; name &lt;&lt; <span class="code-string">"!"</span> &lt;&lt; std::endl;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                        };<br>
+                        <br>
+                        <span class="code-keyword">int</span> <span class="code-function">main</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Person</span> person(<span class="code-string">"John"</span>);<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;person.<span class="code-function">greet</span>();<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-number">0</span>;<br>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category csharp-command-category">
+                <h3>💼 C# - .NET e Modernidade</h3>
+                <div class="command-list">
+                    <div class="command-card csharp-command-card">
+                        <h4>Estrutura Básica</h4>
+                        <code>using System;</code>
+                        <code>class Program { ... }</code>
+                        <code>static void Main()</code>
+                    </div>
+                    <div class="command-card csharp-command-card">
+                        <h4>OOP e Properties</h4>
+                        <code>public string Name { get; set; }</code>
+                        <code>interface IExample</code>
+                        <code>abstract class Base</code>
+                    </div>
+                    <div class="command-card csharp-command-card">
+                        <h4>LINQ e Collections</h4>
+                        <code>var result = from x in list...</code>
+                        <code>List&lt;string&gt; names = new();</code>
+                        <code>names.Where(x => x.Length > 5)</code>
+                    </div>
+                </div>
+                
+                <div class="command-example csharp-command-example">
+                    <h4>Exemplo: Programa C#</h4>
+                    <div class="code-block">
+                        <span class="code-keyword">using</span> System;<br>
+                        <span class="code-keyword">using</span> System.Collections.Generic;<br>
+                        <span class="code-keyword">using</span> System.Linq;<br>
+                        <br>
+                        <span class="code-keyword">namespace</span> <span class="code-type">Example</span> {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">class</span> <span class="code-type">Program</span> {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-function">Main</span>(<span class="code-keyword">string</span>[] args) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List&lt;<span class="code-keyword">string</span>&gt; names = <span class="code-keyword">new</span>() { <span class="code-string">"Alice"</span>, <span class="code-string">"Bob"</span> };<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">var</span> longNames = names.<span class="code-function">Where</span>(n => n.Length > <span class="code-number">3</span>);<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">Console</span>.<span class="code-function">WriteLine</span>(<span class="code-string">$"Found {longNames.Count()} long names"</span>);<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="errors">
+        <div class="container">
+            <h2 class="section-title">Erros Mais Comuns</h2>
+            <div class="error-list">
+                <div class="error-item">
+                    <h4>1. C: Segmentation Fault</h4>
+                    <p>Acesso a memória inválida. Causa comum: ponteiros não inicializados ou acesso a array fora dos limites</p>
+                </div>
+                <div class="error-item">
+                    <h4>2. C++: Memory Leaks</h4>
+                    <p>Memória alocada com new não é liberada com delete. Solução: Use smart pointers (unique_ptr, shared_ptr)</p>
+                </div>
+                <div class="error-item">
+                    <h4>3. C#: NullReferenceException</h4>
+                    <p>Tentativa de acessar membro de objeto null. Prevenção: Use null conditional operator (?.) e validações</p>
+                </div>
+                <div class="error-item">
+                    <h4>4. C/C++: Buffer Overflow</h4>
+                    <p>Escrever além dos limites de um array. Prevenção: Use funções seguras e valide tamanhos</p>
+                </div>
+                <div class="error-item">
+                    <h4>5. C++: Undefined Behavior</h4>
+                    <p>Comportamento não especificado pelo padrão. Exemplo: Acesso a vetor com índice negativo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Tira-Dúvidas</h2>
+            <div class="faq-container">
+                <div class="faq-item c-faq-item">
+                    <div class="faq-question c-faq-question">
+                        <span>C ainda é relevante em 2024?</span>
+                        <span class="faq-toggle c-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolutamente! C continua essencial porque:</strong></p>
+                        <ul>
+                            <li><strong>Sistemas Operacionais:</strong> Linux, Windows kernel, macOS são escritos em C</li>
+                            <li><strong>Embedded Systems:</strong> 90% dos dispositivos IoT rodam C</li>
+                            <li><strong>Compiladores:</strong> GCC, Clang são escritos em C</li>
+                            <li><strong>Performance Crítica:</strong> Bancos de dados, sistemas financeiros</li>
+                            <li><strong>Educação:</strong> Base para entender computação em baixo nível</li>
+                        </ul>
+                        <p><strong>Mercado:</strong> Alta demanda para embedded, drivers, sistemas operacionais</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item cpp-faq-item">
+                    <div class="faq-question cpp-faq-question">
+                        <span>C++ vs Rust: qual aprender?</span>
+                        <span class="faq-toggle cpp-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>C++ se você precisa:</strong></p>
+                        <ul>
+                            <li>Trabalhar com codebases existentes (legacy)</li>
+                            <li>Indústria de games (Unreal Engine)</li>
+                            <li>Alta performance com controle total</li>
+                            <li>Mercado financeiro (trading algorithms)</li>
+                            <li>Ecossistema maduro e bibliotecas vastas</li>
+                        </ul>
+                        <p><strong>Rust se você quer:</strong></p>
+                        <ul>
+                            <li>Segurança de memória garantida pelo compilador</li>
+                            <li>Projetos novos em sistemas</li>
+                            <li>WebAssembly e blockchain</li>
+                            <li>Comunidade growing rapidamente</li>
+                            <li>Modern language features</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item csharp-faq-item">
+                    <div class="faq-question csharp-faq-question">
+                        <span>C# vs Java: qual escolher?</span>
+                        <span class="faq-toggle csharp-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>C# (Microsoft .NET):</strong></p>
+                        <ul>
+                            <li>Syntax mais moderna e limpa</li>
+                            <li>Melhor performance com .NET 5+</li>
+                            <li>Unity Engine para games</li>
+                            <li>Excelente para Windows development</li>
+                            <li>LINQ e async/await nativos</li>
+                        </ul>
+                        <p><strong>Java (Oracle):</strong></p>
+                        <ul>
+                            <li>Ecossistema enterprise mais estabelecido</li>
+                            <li>Cross-platform desde o início</li>
+                            <li>Maior número de vagas corporativas</li>
+                            <li>Android development nativo</li>
+                            <li>Comunidade enorme e madura</li>
+                        </ul>
+                        <p><strong>Veredito:</strong> C# para Microsoft ecosystem e games, Java para enterprise cross-platform</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item cpp-faq-item">
+                    <div class="faq-question cpp-faq-question">
+                        <span>Por que C++ é considerado difícil?</span>
+                        <span class="faq-toggle cpp-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>C++ é desafiador por várias razões:</strong></p>
+                        <ul>
+                            <li><strong>Gerenciamento Manual de Memória:</strong> new/delete, smart pointers</li>
+                            <li><strong>Complexidade da Linguagem:</strong> 100+ keywords, múltiplos paradigmas</li>
+                            <li><strong>Undefined Behavior:</strong> Comportamento imprevisível em certos casos</li>
+                            <li><strong>Template Metaprogramming:</strong> Conceitos avançados de templates</li>
+                            <li><strong>Legacy Compatibility:</strong> Decades de evolução e backwards compatibility</li>
+                            <li><strong>Build Systems Complexos:</strong> CMake, Makefiles, dependências</li>
+                        </ul>
+                        <p><strong>Dica para aprender:</strong> Comece com C, depois C++ moderno (C++11+), evite features antigas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-signature">
+                    <p>Desenvolvido por Rafael Ferreira da Silva</p>
+                    <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                        Conecte-se no LinkedIn
+                    </a>
+                </div>
+                <div>
+                    <p>Guia completo sobre C, C++ e C# para desenvolvedores, engenheiros de software, estudantes e entusiastas de programação</p>
+                    <div class="hashtags">
+                        <span>#C</span>
+                        <span>#C++</span>
+                        <span>#CSharp</span>
+                        <span>#Programação</span>
+                        <span>#Desenvolvimento</span>
+                        <span>#LinguagensDeProgramação</span>
+                        <span>#SoftwareEngineering</span>
+                        <span>#Tecnologia</span>
+                        <span>#Devs</span>
+                        <span>#CEO</span>
+                        <span>#EmpresasDeTecnologia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = question.nextElementSibling;
+                const toggle = question.querySelector('.faq-toggle');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+                
+                // Toggle current FAQ
+                faqItem.classList.toggle('active');
+                toggle.textContent = faqItem.classList.contains('active') ? '−' : '+';
+            });
+        });
+    </script>
+</body>
+</html>
